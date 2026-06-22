@@ -1,0 +1,111 @@
+{
+  "theme": {
+    "mode": "light",
+    "archetype": "1_organic_and_earthy",
+    "description": "A warm, trustworthy, and approachable personal finance tracker. Avoids the cold 'fintech-bro' dark mode. Focuses on organic colors, tactile surfaces, and high-contrast typography to make money management feel calming and organized."
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit",
+      "body": "Manrope",
+      "forbidden": ["Inter", "Roboto", "Open Sans", "Lato"]
+    },
+    "import_instructions": "Add Google Fonts imports for Outfit (weights 300,400,500,600,700) and Manrope (weights 400,500,600,700) to the main CSS file.",
+    "hierarchy": {
+      "h1": "text-4xl font-semibold tracking-tight text-slate-900",
+      "h2": "text-2xl font-medium tracking-tight text-slate-800",
+      "h3": "text-lg font-medium text-slate-800",
+      "body": "text-base font-normal text-slate-600 leading-relaxed",
+      "small": "text-sm font-medium text-slate-500",
+      "tiny_label": "text-xs font-bold uppercase tracking-[0.15em] text-slate-400"
+    }
+  },
+  "colors": {
+    "background": {
+      "app": "#F7F5F0",
+      "surface": "#FFFFFF",
+      "glass": "rgba(255, 255, 255, 0.75)"
+    },
+    "text": {
+      "primary": "#1C1917",
+      "secondary": "#78716C",
+      "inverse": "#FFFFFF"
+    },
+    "semantic": {
+      "primary_action": "#1C1917",
+      "income_positive": "#2D6A4F",
+      "expense_negative": "#D95A46",
+      "institution_shared": "#38BDF8",
+      "warning_pending": "#F59E0B"
+    },
+    "borders": {
+      "subtle": "rgba(28, 25, 23, 0.08)",
+      "focus": "#1C1917"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Mobile-first PWA. Generous vertical spacing. Content should sit in a max-w-md container for mobile feel on desktop, or scale elegantly using bento grids.",
+    "app_shell": {
+      "wrapper": "min-h-screen bg-[#F7F5F0] text-[#1C1917] pb-20 md:pb-0",
+      "bottom_nav": "fixed bottom-0 w-full max-w-md mx-auto md:max-w-none bg-white border-t border-stone-200 flex justify-around items-center h-16 z-50 md:hidden",
+      "side_nav": "hidden md:flex flex-col w-64 bg-white h-screen border-r border-stone-200 fixed left-0 top-0",
+      "main_content": "w-full max-w-md mx-auto md:max-w-none md:ml-64 p-4 md:p-8"
+    },
+    "cards": {
+      "default": "bg-white rounded-2xl p-5 shadow-sm border border-stone-100",
+      "glass": "backdrop-blur-xl bg-white/70 border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.04)] rounded-2xl p-5"
+    },
+    "dashboard_kpis": "grid grid-cols-2 gap-4",
+    "transactions_list": "flex flex-col space-y-3"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#1C1917] text-white rounded-full px-6 py-3 font-medium hover:bg-[#292524] transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-[#1C1917]",
+      "secondary": "bg-white text-[#1C1917] border border-stone-200 rounded-full px-6 py-3 font-medium hover:bg-stone-50 transition-colors",
+      "icon_only": "p-3 rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200 transition-colors"
+    },
+    "forms": {
+      "input": "w-full bg-white border border-stone-200 rounded-xl px-4 py-3 text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#1C1917] focus:border-transparent transition-all",
+      "label": "block text-sm font-medium text-stone-600 mb-1.5"
+    },
+    "transaction_row": {
+      "wrapper": "flex items-center justify-between p-4 bg-white rounded-2xl border border-stone-100 shadow-sm",
+      "icon_box": "w-10 h-10 rounded-full flex items-center justify-center bg-stone-100 text-stone-600",
+      "amount_positive": "text-lg font-semibold text-[#2D6A4F]",
+      "amount_negative": "text-lg font-medium text-[#1C1917]"
+    },
+    "shadcn_overrides": {
+      "dialog": "rounded-3xl",
+      "select": "rounded-xl border-stone-200"
+    }
+  },
+  "motion": {
+    "page_transition": "opacity 0.3s ease, transform 0.3s ease",
+    "hover_states": "transform hover:-translate-y-0.5 transition-transform duration-200",
+    "list_stagger": "Use Framer Motion to stagger transaction list items on load (delay 0.05s per item)"
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use stroke-width 1.5 or 2. Clean, unadorned. Do not mix libraries."
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/4712036/pexels-photo-4712036.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "background",
+        "description": "Soft fine sand texture. Use as a very low opacity (10-20%) background blend or overlay on the Login screen to give it an organic feel."
+      }
+    ]
+  },
+  "testing": {
+    "requirements": "All interactive and key informational elements MUST include a 'data-testid' attribute in kebab-case format (e.g., 'login-submit-button', 'transaction-item', 'total-balance-value')."
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the 'Organic & Earthy' archetype. Do not use generic blue 'fintech' colors.",
+    "Implement the layout as a mobile-first PWA: bottom navigation on small screens, side nav on desktop.",
+    "Ensure all numbers and balances are clearly legible using the Outfit font.",
+    "When creating the Transaction forms, use Shadcn Select/Input components with our rounded-xl overrides.",
+    "Categorize expenses and institutions visually: use small colored indicator dots or tinted icon backgrounds.",
+    "Include 'data-testid' on every actionable element and KPI display."
+  ]
+}
